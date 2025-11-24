@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pastel-purple: #e9d5ff;
+  --light-purple: #f3e8ff;
+  --dark-purple: #c084fc;
+  --dreamy-pink: #fae8ff;
+  --star-yellow: #fef08a;
+}
+
+body {
+  background: linear-gradient(to bottom, #e9d5ff, #fae8ff, #e0e7ff);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 動く雲のアニメーション */
+.cloud {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 100px;
+  opacity: 0.8;
+  animation: float 20s infinite ease-in-out;
+  z-index: 0;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 100px;
+}
+
+.cloud-1 {
+  width: 120px;
+  height: 40px;
+  top: 10%;
+  left: -120px;
+  animation: moveCloud1 30s linear infinite;
+}
+
+.cloud-1::before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 20px;
+}
+
+.cloud-1::after {
+  width: 60px;
+  height: 40px;
+  top: -15px;
+  right: 20px;
+}
+
+.cloud-2 {
+  width: 100px;
+  height: 35px;
+  top: 25%;
+  left: -100px;
+  animation: moveCloud2 40s linear infinite;
+  animation-delay: 5s;
+}
+
+.cloud-2::before {
+  width: 40px;
+  height: 40px;
+  top: -20px;
+  left: 15px;
+}
+
+.cloud-2::after {
+  width: 50px;
+  height: 35px;
+  top: -12px;
+  right: 15px;
+}
+
+.cloud-3 {
+  width: 90px;
+  height: 30px;
+  top: 60%;
+  left: -90px;
+  animation: moveCloud3 35s linear infinite;
+  animation-delay: 10s;
+}
+
+.cloud-3::before {
+  width: 35px;
+  height: 35px;
+  top: -18px;
+  left: 12px;
+}
+
+.cloud-3::after {
+  width: 45px;
+  height: 30px;
+  top: -10px;
+  right: 12px;
+}
+
+@keyframes moveCloud1 {
+  0% {
+    left: -120px;
+  }
+  100% {
+    left: calc(100% + 120px);
+  }
+}
+
+@keyframes moveCloud2 {
+  0% {
+    left: -100px;
+  }
+  100% {
+    left: calc(100% + 100px);
+  }
+}
+
+@keyframes moveCloud3 {
+  0% {
+    left: -90px;
+  }
+  100% {
+    left: calc(100% + 90px);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 歩く黒猫のアニメーション */
+.walking-cat {
+  position: fixed;
+  bottom: 20px;
+  left: -60px;
+  width: 50px;
+  height: 40px;
+  z-index: 10;
+  animation: walkCat 25s linear infinite;
+}
+
+@keyframes walkCat {
+  0% {
+    left: -60px;
+  }
+  100% {
+    left: calc(100% + 60px);
+  }
+}
+
+/* 光る月 */
+.moon {
+  position: fixed;
+  top: 50px;
+  right: 80px;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, #fef9c3 0%, #fde68a 50%, #fcd34d 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(253, 224, 71, 0.6), 0 0 60px rgba(253, 224, 71, 0.4);
+  animation: glow 3s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 30px rgba(253, 224, 71, 0.6), 0 0 60px rgba(253, 224, 71, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(253, 224, 71, 0.8), 0 0 80px rgba(253, 224, 71, 0.6);
+  }
+}
+
+/* コンテンツエリア */
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* カード風スタイル */
+.dream-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 2px solid rgba(192, 132, 252, 0.3);
+  box-shadow: 0 8px 32px rgba(192, 132, 252, 0.2);
+}
+
+/* ボタンスタイル */
+.dream-button {
+  background: linear-gradient(135deg, #c084fc, #e9d5ff);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 32px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(192, 132, 252, 0.4);
+}
+
+.dream-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(192, 132, 252, 0.6);
+}
+
+.dream-button:active {
+  transform: translateY(0);
+}
+
+/* ローディングアニメーション */
+.loading-spinner {
+  border: 3px solid rgba(192, 132, 252, 0.3);
+  border-top: 3px solid #c084fc;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* スクロールバーのカスタマイズ */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(233, 213, 255, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c084fc;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a855f7;
+}
