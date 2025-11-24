@@ -1,9 +1,7 @@
-import OpenAI from 'openai';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 import { DreamElements, FinalInterpretation, SearchResult } from '@/types/dream';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 
 /**
  * 夢の内容から要素を抽出する
@@ -72,19 +70,20 @@ ${dreamText}
 JSONのみを返してください。説明文は不要です。
 `;
 
-  const response = await openai.chat.completions.create({
-    model: 'gpt-4o',
-    messages: [{ role: 'user', content: prompt }],
-    temperature: 0.3,
-    response_format: { type: 'json_object' },
-  });
+  const model = genAI.getGenerativeModel({ model: 'gemini-pro' });
+  const result = await model.generateContent(prompt);
+  const response = await result.response;
+  const text = response.text();
 
-  const content = response.choices[0].message.content;
-  if (!content) {
-    throw new Error('AI response is empty');
+  // JSONを抽出（```json ... ``` のようにマークダウンで囲まれている場合も対応）
+  let jsonText = text.trim();
+  if (jsonText.startsWith('```json')) {
+    jsonText = jsonText.replace(/```json\n?/g, '').replace(/```\n?$/g, '');
+  } else if (jsonText.startsWith('```')) {
+    jsonText = jsonText.replace(/```\n?/g, '');
   }
 
-  return JSON.parse(content) as DreamElements;
+  return JSON.parse(jsonText) as DreamElements;
 }
 
 /**
@@ -142,17 +141,18 @@ ${searchResultsText}
 JSONのみを返してください。説明文は不要です。
 `;
 
-  const response = await openai.chat.completions.create({
-    model: 'gpt-4o',
-    messages: [{ role: 'user', content: prompt }],
-    temperature: 0.5,
-    response_format: { type: 'json_object' },
-  });
+  const model = genAI.getGenerativeModel({ model: 'gemini-pro' });
+  const result = await model.generateContent(prompt);
+  const response = await result.response;
+  const text = response.text();
 
-  const content = response.choices[0].message.content;
-  if (!content) {
-    throw new Error('AI response is empty');
+  // JSONを抽出
+  let jsonText = text.trim();
+  if (jsonText.startsWith('```json')) {
+    jsonText = jsonText.replace(/```json\n?/g, '').replace(/```\n?$/g, '');
+  } else if (jsonText.startsWith('```')) {
+    jsonText = jsonText.replace(/```\n?/g, '');
   }
 
-  return JSON.parse(content) as FinalInterpretation;
+  return JSON.parse(jsonText) as FinalInterpretation;
 }
